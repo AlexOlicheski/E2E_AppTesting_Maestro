@@ -1,0 +1,10 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Fluxo principal que chama os subflows
+- runFlow: subflows/inicializaApp.yaml                              #Inicializa o app e limpa cache
+- runFlow: subflows/login.yaml                                      #Login com email e senha
+- runFlow: subflows/addPredsim.yaml                                 #Adiciona Prednisolna 20mg cx / Predsim
+- runFlow: subflows/addStanley.yaml                                 #Adiciona Cuia Térmica Stanley 236ml
+- runFlow: subflows/addNinho.yaml                                   #Adiciona Latas de Leite Ninho Zero Lactose
+- runFlow: subflows/checkout.yaml                                   #Adiciona Cupom BEMESTAR, Frete e PIX
+- runFlow: subflows/limpacarrinho.yaml                              #Limpa Carrinho

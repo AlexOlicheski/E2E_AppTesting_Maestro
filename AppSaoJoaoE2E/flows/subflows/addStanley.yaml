@@ -1,0 +1,19 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Seleção Produto - Cuia Stanley
+#Clica em Home e busca produtos
+- tapOn: Home Tab 1 of 5
+- tapOn: Buscar produtos
+- eraseText
+#Busca por cuia stanley
+- inputText: cuia stanley
+- pressKey: Enter
+- tapOn: .*Cuia Térmica Matte Stanley Green 236ml.*			#usando Regex para capturar uma descrição precisa
+#Compra e altera quantidades - neste caso usando o botão +
+- tapOn: Comprar
+- tapOn:
+    id: Aumentar quantidade em 1
+#Adiciona e vai ao carrinho
+- tapOn: Adicionar e ir para o carrinho
+#Tira screenshot para evidências
+- takeScreenshot: screenshots/stanley_adicionado.png

@@ -1,0 +1,17 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Subflow: Limpar Carrinho
+#Retorna pro carrinho e limpa carrinho
+- tapOn:
+    id: Voltar
+- tapOn:
+    id: Voltar
+- tapOn:
+    id: Voltar
+- assertVisible:
+    id: Limpar carrinho
+- tapOn:
+    id: Limpar carrinho
+- tapOn: Remover e continuar
+#Tira screenshoot para evidências
+- takeScreenshot: screenshots/carrinho_limpo.png

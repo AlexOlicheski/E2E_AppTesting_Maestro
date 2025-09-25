@@ -1,0 +1,32 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Seleção Produto - Prednisolona
+#Clica em Home e busca produtos
+- tapOn: Home Tab 1 of 5
+- tapOn: Buscar produtos
+- eraseText
+#Busca por prednisolona
+- inputText: prednisolona
+- assertVisible: Prednisolona 20mg cx
+- tapOn: Prednisolona 20mg cx
+- assertVisible: '.*Prednisolona Genérico EMS 20mg 10 Comprimidos.*'
+- tapOn: '.*Prednisolona Genérico EMS 20mg 10 Comprimidos.*'
+#Compra e altera quantidades
+- assertVisible: Comprar
+- tapOn: Comprar
+- tapOn: '1'
+- eraseText
+- inputText: '3'			#optando por entrar o valor ao invés do clique no botão +
+- tapOn:
+    id: close
+- assertVisible: Adicionar e ir para o carrinho
+- tapOn: Adicionar e ir para o carrinho
+#Nesse primeiro item, é necessário adicionar o CEP ou localização
+- tapOn: CEP
+- inputText: '92700010'
+- tapOn:
+    id: Confirmar
+#Adiciona e vai ao carrinho
+- tapOn: Adicionar e ir para o carrinho
+#Tira screenshot para evidências
+- takeScreenshot: screenshots/predsim_adicionado.png

@@ -1,0 +1,7 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Fluxo principal que chama os subflows
+- runFlow: subflows/inicializaApp.yaml #Inicializa o app e limpa cache
+- runFlow: subflows/login.yaml #Login com email e senha
+- runFlow: subflows/addPredsim.yaml #Adiciona Cuia Térmica Stanley 236ml                              #Adiciona Latas de Leite Ninho Zero Lactose
+- runFlow: subflows/falha_cupom.yaml #Adiciona Cupom inexistente APP123OFF

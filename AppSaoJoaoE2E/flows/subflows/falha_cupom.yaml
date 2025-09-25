@@ -1,0 +1,12 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Subflow: Validar cupom
+#Clica no Carrinho com 1 item adicionados
+- tapOn: .*Carrinho Tab 3 of 5.*
+#Entra o Cupom inexistente APP123OFF
+- tapOn: Digite o código
+- inputText: APP123OFF
+- tapOn: Aplicar
+- assertVisible: Cupom inválido
+#captura um Screenshot com cupom falho
+- takeScreenshot: screenshots/cupom_falha_inválido.png

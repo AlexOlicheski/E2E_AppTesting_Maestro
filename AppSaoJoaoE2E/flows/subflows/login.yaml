@@ -1,0 +1,33 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Login no app
+- assertVisible: Conta Tab 5 of 5
+#Clica em Conta para fazer o login
+- tapOn: Conta Tab 5 of 5
+- assertVisible:
+    id: Entrar com e-mail
+- tapOn:
+    id: Entrar com e-mail
+- assertVisible:
+    id: Entrar com e-mail e senha
+- tapOn: E-mail
+- eraseText
+#Entra com o email de testes
+- inputText: maestroautomation@proton.me
+- tapOn:
+    id: Entrar com e-mail e senha
+- assertVisible: Senha
+- tapOn: Senha
+#Entra com a senha (em tempo de execução precisei dividir a senha em dois inputs)
+- inputText: 'K'
+- inputText: '0b3@123'
+#Desmarca o Mantenha-me conectado
+- tapOn: Mantenha-me conectado
+- tapOn:
+    id: Entrar
+- waitForAnimationToEnd:
+    timeout: 5000
+#Valida mensagem de boas vindas para o usuário de teste João
+- assertVisible: Boas-vindas, João!
+#Tira screenshot para evidências
+- takeScreenshot: screenshots/login_sucesso.png

@@ -1,0 +1,8 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Limpa o estado do app antes dos testes
+- launchApp:
+    clearState: true
+- assertVisible: Conta Tab 5 of 5
+#Tira screenshot para evidências
+- takeScreenshot: screenshots/app_inicializado.png

@@ -1,0 +1,36 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Seleção Produto - Leite Ninho Zero Lactose
+#Clica em Home e busca produtos
+- tapOn: Home Tab 1 of 5
+- tapOn: Buscar produtos
+- eraseText
+#Busca por ninho zero lactose
+- inputText: ninho zero lactose
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 5000
+#Edita ordenação de relevância para Mais vendidos
+- tapOn: Relevância
+- extendedWaitUntil:
+    visible: "Mais vendidos"
+    timeout: 5000
+- tapOn: Mais vendidos
+#Rola página até achar o composto lácteo infantil ninho zero lactose. Notem que há mais de um carregamento.
+- scrollUntilVisible:
+    element: '.*Composto Lácteo Infantil Ninho Zero Lactose.*'
+    direction: DOWN
+- tapOn: '.*Composto Lácteo Infantil Ninho Zero Lactose.*'
+#Compra e altera quantidades - nesse caso inclui um total de 4 latas
+- assertVisible: Comprar
+- tapOn: Comprar
+- tapOn:
+    id: Aumentar quantidade em 1
+- tapOn:
+    id: Aumentar quantidade em 1
+- tapOn:
+    id: Aumentar quantidade em 1
+#Adiciona e vai ao carrinho    
+- tapOn: Adicionar e ir para o carrinho
+#Tira screenshot para evidências
+- takeScreenshot: screenshots/ninho_adicionado.png

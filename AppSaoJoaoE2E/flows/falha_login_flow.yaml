@@ -1,0 +1,5 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Fluxo principal que chama os subflows
+- runFlow: subflows/inicializaApp.yaml                              #Inicializa o app e limpa cache
+- runFlow: subflows/falha_login.yaml                                #Tenta login com email e senhas inválidos

@@ -1,0 +1,70 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Login no app
+- assertVisible: Conta Tab 5 of 5
+#Clica em Conta para fazer o login
+- tapOn: Conta Tab 5 of 5
+- assertVisible:
+    id: Entrar com e-mail
+- tapOn:
+    id: Entrar com e-mail
+- assertVisible:
+    id: Entrar com e-mail e senha
+- tapOn: E-mail
+- eraseText
+#Entra com o email sem @
+- inputText: maestroautomation.com
+- assertVisible:
+    id: Entrar com e-mail e senha
+- tapOn:
+    id: Entrar com e-mail e senha
+- assertVisible: Insira um e-mail válido
+#captura um Screenshot
+- takeScreenshot: screenshots/login_falha_emailinvalido.png
+- tapOn: E-mail
+- eraseText
+#Entra um CPF ao invés do email
+- inputText: '99999900100'
+- assertVisible:
+    id: Entrar com e-mail e senha
+- tapOn:
+    id: Entrar com e-mail e senha
+- assertVisible: Insira um e-mail válido
+#captura um Screenshot
+- takeScreenshot: screenshots/login_falha_cpfnoemail.png
+- tapOn: E-mail
+- eraseText
+#Entra email correto
+- inputText: maestroautomation@proton.me
+- assertVisible:
+    id: Entrar com e-mail e senha
+- tapOn:
+    id: Entrar com e-mail e senha
+- assertVisible: Senha
+- tapOn: Senha
+#Entra com a senha errada
+- eraseText
+- inputText: 'K'
+- tapOn:
+    id: Entrar
+- assertVisible: Insira uma senha válida
+#captura um Screenshot
+- takeScreenshot: screenshots/login_falha_senhainvalida.png
+- assertVisible: Senha
+- tapOn: Senha
+#Entra com a senha em branco
+- eraseText
+- tapOn:
+    id: Entrar
+- assertVisible: Insira uma senha válida
+#captura um Screenshot
+- takeScreenshot: screenshots/login_falha_senhaembranco.png
+#Entra com a senha correta
+- eraseText
+- inputText: 'K0b3@123'
+- tapOn:
+    id: Entrar
+- waitForAnimationToEnd:
+    timeout: 5000
+#Valida mensagem de boas vindas para o usuário de teste João
+- assertVisible: Boas-vindas, João!

@@ -1,0 +1,28 @@
+appId: br.com.saojoaofarmacias.app
+---
+# Subflow: Checkout com Pix
+#Clica no Carrinho com 3 itens adicionados
+- tapOn: .*Carrinho Tab 3 of 5.*
+#Entra o Cupom BEMESTAR
+- tapOn: Digite o código
+- inputText: BEMESTAR
+- tapOn: Aplicar
+#Tira screenshoot para evidências
+- takeScreenshot: screenshots/cupom_aplicado.png
+- waitForAnimationToEnd:
+    timeout: 5000
+#Clica em fecha pedido e seleciona entrega Padrão em até 1 dia - Grátis
+- tapOn: '.*Fechar pedido.*'
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: Entrega Padrão Em até 1 dia Grátis
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: Ver pagamento R$ 328,56
+#Seleciona pagamento por PIX
+- tapOn: Pix
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible: '.*Método de pagamento Pix.*'
+#Tira screenshoot para evidências
+- takeScreenshot: screenshots/pix_adicionado.png
